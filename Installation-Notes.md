@@ -11,6 +11,7 @@ Boot Raspbian
  - Expand Filesystem 
  - (Advanced Options) Enable SSH
  - (Advanced Options) set memory to 16M
+ - (Advance Options - enable I2C)
  - set password
  - set hostname
 
@@ -23,10 +24,40 @@ Reboot
 	/etc/network/interfaces
 	-	iface eth0 inet dhcp
 	+	iface eth0 inet static
-        +		address 192.168.1.1x
+        +		address 192.168.1.1$x
         +		netmask 255.255.255.0
         +		gateway 192.168.1.254
 
+
+Add User
+  	sudo useradd beer	
+	sudo mkdir /home/beer
+	sudo cp .bashrc  .profile  /home/beer/
+
+	Commander:
+		echo "cd brewerslab/commander" >>/home/beer/.profile
+	Master:
+		echo "cd brewerslab/master" >>/home/beer/.profile
+	Slave:
+		echo "cd brewerslab/slave" >>/home/beer/.profile
+
+	sudo chown beer:beer /home/beer -R
+	sudo chmod 700 /home/beer/
+
+	add to /etc/sudoers
+	+	beer ALL=(ALL)  NOPASSWD: ALL
+
+	sudo passwd beer
+
+Log out and Log back in
+
+
+Download Packages
+ -  sudo apt-get update
+ -  sudo apt-get install screen vim tcpdump python-rrdtool ntpdate nfs-kernel-server i2c-tools python-smbus python-mysqldb python-mysql.connector
+
+Commander Only:
+ -  sudo apt-get install mysql-server lighttpd
 
 
 Create Repository
@@ -35,9 +66,46 @@ Create Repository
  -  git config --global user.email "xxxxxx@users.noreply.github.com"
 
 
-Download Packages
- -  apt-get update
- -  apt-get install screen vim tcpdump bridge-utils python-rrdtool ntpdate nfs-kernel-server i2c-tools python-smbus
+Make Default Directories
+	sudo mkdir /currentdata
+	sudo mkdir /archivedata
+	sudo chown beer:beer /currentdata
+	sudo chown beer:beer /archivedata
+	
+
+	
+
+Enable Init Script
+ - sudo cp .init.script /etc/init.d/brewerslab
+ - sudo chmod 775 /etc/init.d/brewerslab
+ - sudo /usr/sbin/update-rc.d brewerslab defaults
 
 
+Enable rsyslog
+
+ - sudo cp .rsylog.conf /etc/rsyslog.d/01.pitm.conf
+
+
+
+
+ssh keys
+	ssh-keygen -t rsa
+
+	copy public key into the authorized keys of other hosts
+	ensure ssh works without password or prompts.
+
+	ensure user/group id match 
+
+Setup SQL:
+	Commander Only:
+		 mysqladmin -uroot -p<password> create brewerslab
+ 		 mysql -uroot -p<password> mysql
+		 mysql> GRANT ALL PRIVILEGES ON brewerslab.* TO 'brewerslab'@'localhost' IDENTIFIED BY 'beer';
+	 	 mysql> FLUSH PRIVILEGES;
+		 mysql -ubrewerslab -pbeer mysql <brewerslab-example.sql
+
+
+			
+Setup crontab for slave
+	(see .crontab file)
 
