@@ -30,6 +30,8 @@ Reboot
 
 
 Add User
+
+
   	sudo useradd beer	
 	sudo mkdir /home/beer
 	sudo cp .bashrc  .profile  /home/beer/
@@ -53,17 +55,20 @@ Log out and Log back in
 
 
 Download Packages
- -  sudo apt-get update
- -  sudo apt-get install screen vim tcpdump python-rrdtool ntpdate nfs-kernel-server i2c-tools python-smbus python-mysqldb python-mysql.connector
+
+	sudo apt-get update
+	sudo apt-get install screen vim tcpdump python-rrdtool ntpdate nfs-kernel-server i2c-tools python-smbus python-mysqldb python-mysql.connector
 
 Commander Only:
- -  sudo apt-get install mysql-server lighttpd
+
+	sudo apt-get install mysql-server lighttpd
 
 
 Create Repository
- -  git clone https://github.com/allena29/brewerslab
- -  git config --global user.name "YOUR NAME"
- -  git config --global user.email "xxxxxx@users.noreply.github.com"
+
+	git clone https://github.com/allena29/brewerslab
+	git config --global user.name "YOUR NAME"
+	git config --global user.email "xxxxxx@users.noreply.github.com"
 
 
 Make Default Directories
@@ -76,14 +81,15 @@ Make Default Directories
 	
 
 Enable Init Script
- - sudo cp .init.script /etc/init.d/brewerslab
- - sudo chmod 775 /etc/init.d/brewerslab
- - sudo /usr/sbin/update-rc.d brewerslab defaults
+
+	sudo cp .init.script /etc/init.d/brewerslab
+	sudo chmod 775 /etc/init.d/brewerslab
+	sudo /usr/sbin/update-rc.d brewerslab defaults
 
 
 Enable rsyslog
 
- - sudo cp .rsylog.conf /etc/rsyslog.d/01.pitm.conf
+	sudo cp .rsylog.conf /etc/rsyslog.d/01.pitm.conf
 
 
 
