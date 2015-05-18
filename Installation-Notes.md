@@ -102,16 +102,22 @@ ssh keys
 
 	ensure user/group id match 
 
-Setup SQL:
-	Commander Only:
-		 mysqladmin -uroot -p<password> create brewerslab
- 		 mysql -uroot -p<password> mysql
-		 mysql> GRANT ALL PRIVILEGES ON brewerslab.* TO 'brewerslab'@'localhost' IDENTIFIED BY 'beer';
-	 	 mysql> FLUSH PRIVILEGES;
-		 mysql -ubrewerslab -pbeer mysql <brewerslab-example.sql
+Setup SQL (Commander Only)
+	 mysqladmin -uroot -p<password> create brewerslab
+	 mysql -uroot -p<password> mysql
+	 mysql> GRANT ALL PRIVILEGES ON brewerslab.* TO 'brewerslab'@'localhost' IDENTIFIED BY 'beer';
+ 	 mysql> FLUSH PRIVILEGES;
+	 mysql -ubrewerslab -pbeer mysql <brewerslab-example.sql
 
 
 			
-Setup crontab for slave
-	(see .crontab file)
+Setup crontab (Slave Only)
 
+
+	MAILTO=""
+	1 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
+	11 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
+	21 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
+	31 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
+	41 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
+	51 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
