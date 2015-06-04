@@ -72,8 +72,10 @@ Create Repository
 
 
 Make Default Directories
+
 	sudo mkdir /currentdata
 	sudo mkdir /archivedata
+	sudo mkdir /var/log/beer
 	sudo chown beer:beer /currentdata
 	sudo chown beer:beer /archivedata
 	
