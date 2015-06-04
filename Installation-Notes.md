@@ -90,7 +90,7 @@ Enable Init Script
 Enable rsyslog
 
 	sudo cp .rsylog.conf /etc/rsyslog.d/01.pitm.conf
-
+	sudo cp .logrotate.conf /etc/logrotate.d/beer	
 
 
 
@@ -103,6 +103,7 @@ ssh keys
 	ensure user/group id match 
 
 Setup SQL (Commander Only)
+
 	 mysqladmin -uroot -p<password> create brewerslab
 	 mysql -uroot -p<password> mysql
 	 mysql> GRANT ALL PRIVILEGES ON brewerslab.* TO 'brewerslab'@'localhost' IDENTIFIED BY 'beer';
