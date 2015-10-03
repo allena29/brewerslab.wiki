@@ -95,8 +95,13 @@ Enable rsyslog
 	sudo cp .logrotate.conf /etc/logrotate.d/beer	
 
 
+Enable NFS export (master only)
+
+	Add the following line to /etc/export
+	"/home/beer/brewerslab/master/ipc" 192.168.1.15(rw,sync,no_root_squash)  
 
 ssh keys
+
 	ssh-keygen -t rsa
 
 	copy public key into the authorized keys of other hosts
