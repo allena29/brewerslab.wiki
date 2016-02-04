@@ -32,7 +32,7 @@ Reboot
 Add User
 
 
-  	sudo useradd beer	
+  	sudo useradd beer -s /bin/bash
 	sudo mkdir /home/beer
 	sudo cp .bashrc  .profile  /home/beer/
 
@@ -71,6 +71,10 @@ Create Repository
 	git config --global user.email "xxxxxx@users.noreply.github.com"
 
 
+Log out and Log back in.
+
+
+
 Make Default Directories
 
 	sudo mkdir /currentdata
@@ -91,7 +95,7 @@ Enable Init Script
 
 Enable rsyslog
 
-	sudo cp .rsylog.conf /etc/rsyslog.d/01.pitm.conf
+	sudo cp .rsyslog.conf /etc/rsyslog.d/01.pitm.conf
 	sudo cp .logrotate.conf /etc/logrotate.d/beer	
 
 
