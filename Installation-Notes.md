@@ -23,11 +23,12 @@ Reboot
 
  - Older versions of Debian
 	/etc/network/interfaces
-	(Remove)	iface eth0 inet dhcp
-	(Add)	iface eth0 inet static
-        (Add)		address 192.168.1.1$x
-        (Add)		netmask 255.255.255.0
-        (Add)		gateway 192.168.1.254
+
+        (Remove)	iface eth0 inet dhcp
+	(Add)	        iface eth0 inet static
+        (Add)		 address 192.168.1.1$x
+        (Add)		 netmask 255.255.255.0
+        (Add)		 gateway 192.168.1.254
 
  - Newer versions of Debian (Jessie+)
    Add at the top of /etc/dhcpcd/dhcpcd.conf
