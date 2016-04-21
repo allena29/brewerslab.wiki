@@ -21,12 +21,22 @@ Reboot
 	Control1 Default address is 192.168.1.14
 	Control2 Default address is 192.168.1.15
 
+ - Older versions of Debian
 	/etc/network/interfaces
-	-	iface eth0 inet dhcp
-	+	iface eth0 inet static
-        +		address 192.168.1.1$x
-        +		netmask 255.255.255.0
-        +		gateway 192.168.1.254
+	(Remove)	iface eth0 inet dhcp
+	(Add)	iface eth0 inet static
+        (Add)		address 192.168.1.1$x
+        (Add)		netmask 255.255.255.0
+        (Add)		gateway 192.168.1.254
+
+ - Newer versions of Debian (Jessie+)
+   Add at the top of /etc/dhcpcd/dhcpcd.conf
+
+                interface eth0
+                   static ip_address=192.168.1.1$x/24
+                   static routers=192.168.1.254
+                   static domain_name_servers=192.168.1.254
+
 
 
 Add User
