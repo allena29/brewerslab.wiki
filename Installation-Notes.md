@@ -16,7 +16,8 @@ Boot Raspbian
  - set hostname
 
 Reboot
- - Set Network Interface to have a static address 
+ - Set Network Interface to have a static address.
+
 	Commander address is 192.168.1.13
 	Control1 Default address is 192.168.1.14
 	Control2 Default address is 192.168.1.15
@@ -25,7 +26,7 @@ Reboot
 	/etc/network/interfaces
 
         (Remove)	iface eth0 inet dhcp
-	(Add)	        iface eth0 inet static
+        (Add)	        iface eth0 inet static
         (Add)		 address 192.168.1.1$x
         (Add)		 netmask 255.255.255.0
         (Add)		 gateway 192.168.1.254
@@ -84,6 +85,8 @@ Create Repository
 
 Log out and Log back in.
 
+        This step is important because future commands are based on copying from /home/beer/brewerslab/<FUNCTION>
+        
 
 
 Make Default Directories
@@ -99,10 +102,13 @@ Make Default Directories
 
 Enable Init Script
 
-	sudo cp .init.script /etc/init.d/brewerslab
-	sudo chmod 775 /etc/init.d/brewerslab
-	sudo /usr/sbin/update-rc.d brewerslab defaults
+- Note pay attention to the INIT SCRIPT's there are some hardcoded local environment settings hardcoded.   In particular the slave will mount storage over NFS in order to store persistent data. If this is not applicable these lines may need to be commented out.
+- In addition experimental support for standalone temperature grapher requires the the initi script to be updated.
 
+        sudo cp .init.script /etc/init.d/brewerslab
+        sudo chmod 775 /etc/init.d/brewerslab
+        sudo /usr/sbin/update-rc.d brewerslab defaults
+         
 
 Enable rsyslog
 
@@ -133,7 +139,42 @@ Setup SQL (Commander Only)
 	 mysql -ubrewerslab -pbeer mysql <brewerslab-example.sql
 
 
-			
+
+Setup crontab (Commander)
+
+- This is only applicable if the experimental tweet support is enabled.
+
+        MAILTO=""
+        0 * * * *  python /home/beer/brewerslab/commander/tweetCommander.py
+        12 * * * *  python /home/beer/brewerslab/commander/tweetCommander.py
+        38 * * * *  python /home/beer/brewerslab/commander/tweetCommander.py
+        40 * * * *  python /home/beer/brewerslab/commander/tweetCommander.py
+        52 * * * *  python /home/beer/brewerslab/commander/tweetCommander.py
+
+
+
+Setup crontab (Master)
+
+- This is only applicable if the experimental tweet support is enabled.
+
+        MAILTO=""
+        0 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        4 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        8 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        12 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        16 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        20 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        24 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        28 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        32 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        36 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        40 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        44 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        48 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        52 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+        56 * * * *  python /home/beer/brewerslab/master/tweetMode.py
+
+ 			
 Setup crontab (Slave Only)
 
 
@@ -144,3 +185,4 @@ Setup crontab (Slave Only)
 	31 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
 	41 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
 	51 * * * * sudo sh /home/beer/brewerslab/slave/doGraphs
+
