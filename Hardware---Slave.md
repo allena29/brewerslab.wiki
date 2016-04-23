@@ -13,6 +13,7 @@ WARNING: Electric is Dangerous - when building the hardware making note of the m
 
 * Raspberry Pi B (B+ or Pi2 B)
 * 4x 30A Relays [Maplin](http://www.maplin.co.uk/p/30a-spdt-power-relay-240vac-n24aw)
+* 2x 30A SSR (DC control)
 * 4x Relay Sockets
 * 8-channel 5v Relay board [Raspimart](https://www.google.co.uk/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0CCEQFjAA&url=http%3A%2F%2Fraspimart.co.uk%2Fshop%2F5v-dc-eight-8-channel-relay-module-for-arduino-raspberry-pi-pic-avr%2F&ei=JLpwVdvKGcKqUaeEg-gG&usg=AFQjCNHW1pa9KbfURyu6t01GUOMQIrSC4w&sig2=hD_KvhfhWHhreiI5B2ztQQ)
 * 2-channel 5v Relay board [Raspimart](http://raspimart.co.uk/shop/5v-dc-two-2-channel-relay-module-for-arduino-raspberry-pi-pic-avr/)
