@@ -1,8 +1,8 @@
 
 
 
-Raspbian
- - https://www.raspberrypi.org/downloads/
+Raspbian (
+ - Notes updated for Jessie [download](https://downloads.raspberrypi.org/raspbian/images/raspbian-2016-03-18/)
  - Extract Image from the zip file 
  - Use Usb Image Tool (http://www.alexpage.de/usb-image-tool/) to copy img to sdcard
 
