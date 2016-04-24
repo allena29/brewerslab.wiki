@@ -69,7 +69,7 @@ Log out and Log back in
 Download Packages
 
 	sudo apt-get update
-	sudo apt-get install screen vim tcpdump python-rrdtool ntpdate nfs-kernel-server i2c-tools python-smbus python-mysqldb python-mysql.connector curl
+	sudo apt-get install screen vim tcpdump rrdtool python-rrdtool ntpdate nfs-kernel-server i2c-tools python-smbus python-mysqldb python-mysql.connector curl
 
 Commander Only:
 
