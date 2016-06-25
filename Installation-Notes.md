@@ -119,7 +119,8 @@ Enable rsyslog
 Enable NFS export (master only)
 
 	Add the following line to /etc/export
-	"/home/beer/brewerslab/master/ipc" 192.168.1.15(rw,sync,no_root_squash)  
+        /home/beer/brewerslab/master/ipc 192.168.1.15(rw,sync,no_subtree_check,fsid=0)
+
 
 ssh keys
 
@@ -131,6 +132,12 @@ ssh keys
 	ensure user/group id match 
 
 Setup SQL (Commander Only)
+
+   Under the [mysqld] section
+
+         performance_schema = off
+
+
 
 	 mysqladmin -uroot -p<password> create brewerslab
 	 mysql -uroot -p<password> mysql
